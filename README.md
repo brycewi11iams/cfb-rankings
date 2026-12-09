@@ -75,6 +75,8 @@ The engines are meant to disagree, and the Combined page shows where.
 | **Blend, KenPom, Colley, Massey, Resume** | One ranking page each |
 | **My Top 40** | The personal list |
 
+![Resume rankings](screenshots/resume.png)
+
 ![KenPom rankings](screenshots/kenpom.png)
 
 ![Week by week](screenshots/week-by-week.png)
