@@ -152,12 +152,6 @@ def load_season(season, weeks):
         conn.execute(games_sql, games_rows)
         conn.execute(stats_sql, stats_rows)
 
-
-response = requests.get(BASE_URL + '/drives', headers=headers, params={'year':2026, 'seasonType':'regular'})
-print(response.status_code)
-drives = pd.DataFrame(response.json())
-drives.to_csv(f'data/raw_drives_2026.csv', index=False)
-
 def pull_drives(season):
     response = requests.get(BASE_URL + '/drives', headers=headers, params={'year':season, 'seasonType':'regular'})
     response.raise_for_status()

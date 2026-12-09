@@ -121,7 +121,7 @@ cfb-rankings/
   sql/
     schema.sql          tables
     views.sql           views, in dependency order
-  powerbi/
+  Power_BI/
     cfb_rankings.pbix   the report
   screenshots/          images used in this README
   requirements.txt
@@ -140,7 +140,7 @@ cfb-rankings/
    ```
 3. Get a free API key from CollegeFootballData.com and create a `.env` file in the project root:
    ```
-   API_KEY=your_key_here
+   CFBD_API_KEY=your_key_here
    DATABASE_URL=postgresql+psycopg2://user:password@localhost:5432/cfb
    ```
 4. Create a `data` folder in the project root.

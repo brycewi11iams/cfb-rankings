@@ -29,11 +29,9 @@ teams['classification'] = teams['classification'].str.upper()
 print(len(teams))
 print(teams['classification'].value_counts())
 
-# where is my database?
-DATABASE_URL = os.getenv('DATABASE_URL')            # COPY the name from test_setup.py
+DATABASE_URL = os.getenv('DATABASE_URL')   
 engine = create_engine(DATABASE_URL)
 
-# the SQL, written once, with named placeholders
 upsert_sql = text("""
     INSERT INTO teams (team_id, team_name, classification)
     VALUES (:team_id, :team_name, :classification)
@@ -42,9 +40,7 @@ upsert_sql = text("""
         classification = EXCLUDED.classification
 """)
 
-# the data, as a list of dictionaries, one per row
 rows = teams.to_dict("records")
 
-# run it
 with engine.begin() as conn:
-    conn.execute(upsert_sql, rows)          # what goes here?
+    conn.execute(upsert_sql, rows) 
